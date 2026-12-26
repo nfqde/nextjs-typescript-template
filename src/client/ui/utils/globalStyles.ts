@@ -1,26 +1,34 @@
-import {css, type Theme} from '@emotion/react';
+import {css} from '@emotion/react';
 import {configureFonts, getFontThemeList} from '@nfq/next-fonts';
 import {createConfig} from '@nfq/react-grid';
 
 import {globalCss, shadows, themeColors} from 'UI/utils/theme';
 
+import type {Theme} from '@emotion/react';
+
 export const fontDefinitions = configureFonts({
-    Lato: [
-        {
-            fontDisplay: 'swap',
-            fontStyle: 'normal',
-            fontWeight: 'bold',
-            preload: true,
-            src: '/fonts/lato-bold.woff2'
-        },
-        {
-            fontDisplay: 'swap',
-            fontStyle: 'normal',
-            fontWeight: 'normal',
-            preload: true,
-            src: '/fonts/lato-regular.woff2'
-        }
-    ]
+    families: {
+        Lato: [
+            {
+                fontDisplay: 'swap',
+                fontStyle: 'normal',
+                fontWeight: 'bold',
+                preload: true,
+                src: '/fonts/lato-bold.woff2'
+            },
+            {
+                fontDisplay: 'swap',
+                fontStyle: 'normal',
+                fontWeight: 'normal',
+                preload: true,
+                src: '/fonts/lato-regular.woff2'
+            }
+        ]
+    },
+    usages: {
+        Headline: 'Lato',
+        Paragraph: 'Lato'
+    }
 });
 
 export const breakpoints = ['xs', 'sm', 'md', 'lg', 'xl', 'xxl'] as const;
@@ -66,7 +74,7 @@ export const globals = css`
     html, body {
         background-color: ${themeColors.pageBackground};
         color: ${themeColors.primaryFontColor};
-        font-family: ${theme.fonts.Lato};
+        font-family: ${theme.fonts.Paragraph};
         margin: 0;
         min-height: 100%;
         padding: 0;

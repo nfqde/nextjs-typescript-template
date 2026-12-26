@@ -1,5 +1,6 @@
 const withBundleAnalyzer = require('@next/bundle-analyzer')({enabled: process.env.ANALYZE === 'true'});
 const {withFeatureFlags} = require('@nfq/feature-flags/next');
+const {withEnv} = require('@nfq/next-envs');
 const {WatchFontsConfigPlugin} = require('@nfq/next-fonts/webpack');
 const DuplicatePackageCheckerPlugin = require('duplicate-package-checker-webpack-plugin');
 const {PHASE_DEVELOPMENT_SERVER} = require('next/constants');
@@ -14,8 +15,10 @@ const withCors = require('./withCors');
 
 /** @type {import('next').NextConfig} */
 const nextConfig = phase => ({
+    agentRules: false,
     compiler: {emotion: {autoLabel: 'never'}},
     experimental: {
+        agentUpgrade: false,
         swcPlugins: [
             [
                 '@nfq/feature-flags', {
@@ -114,7 +117,7 @@ const nextConfig = phase => ({
 module.exports = phase => withBundleAnalyzer(
     withFeatureFlags(
         withAliases(
-            withCors(nextConfig(phase), {phase})
+            withCors(withEnv(nextConfig(phase)), {phase})
         ),
         {phase}
     )

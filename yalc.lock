@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "packages": {
+    "@nfq/cypress-stryker-persistent": {
+      "signature": "66ba71607e0ecaa508a2651f104b3013",
+      "file": true
+    },
+    "@nfq/next-envs": {
+      "signature": "4d137a7ecf4b56069ad6faf6b859bec9",
+      "file": true
+    }
+  }
+}

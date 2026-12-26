@@ -11,7 +11,7 @@ import {LayoutTransition} from '../src/client/ui/animations/layout';
 import {globals, theme} from '../src/client/ui/utils/globalStyles';
 import {BaseColors, DerivedColors, themes} from '../src/client/ui/utils/theme';
 
-import type {Preview} from '@storybook/react';
+import type {Preview} from '@storybook/nextjs-vite';
 import type {FeatureBundle} from 'motion/react';
 
 import 'Fonts/fonts';
@@ -50,7 +50,7 @@ const preview: Preview = {
     },
     decorators: [
         (Story, context) => {
-            const selectedTheme = context.globals.nfqTheme || 'light';
+            const selectedTheme = context.globals.nfqTheme ?? 'light';
 
             useEffect(() => {
                 document.documentElement.dataset.nfqTheme = selectedTheme;
@@ -81,7 +81,6 @@ const preview: Preview = {
     ],
     globalTypes: {
         nfqTheme: {
-            defaultValue: themes ?? 'light',
             description: 'Global theme for components',
             toolbar: {
                 dynamicTitle: true,
@@ -91,43 +90,42 @@ const preview: Preview = {
             }
         }
     },
+    initialGlobals: {
+        backgrounds: {
+            value: 'none'
+        },
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+        nfqTheme: themes ?? 'light'
+    },
     loaders: [mswLoader()],
     parameters: {
-        actions: { argTypesRegex: "^on[A-Z].*" },
+        actions: {argTypesRegex: '^on[A-Z].*'},
         backgrounds: {
             options: {
-                none: {
-                    name: 'None',
-                    value: 'transparent',
-                },
-
                 dark: {
                     name: 'Dark',
-                    value: '#000066',
+                    value: '#000066'
                 },
-
                 light: {
                     name: 'Light',
-                    value: '#F3F5F6',
+                    value: '#F3F5F6'
                 },
-
+                none: {
+                    name: 'None',
+                    value: 'transparent'
+                },
                 white: {
                     name: 'White',
-                    value: '#FFFFFF',
+                    value: '#FFFFFF'
                 }
             }
         },
         controls: {
             matchers: {
-                color: /(background|color)$/i,
-                date: /Date$/,
+                color: /(background|color)$/iu,
+                date: /Date$/u
             },
             sort: 'requiredFirst'
-        }
-    },
-    initialGlobals: {
-        backgrounds: {
-            value: 'none'
         }
     }
 };

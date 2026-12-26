@@ -1,14 +1,14 @@
-/* eslint-disable react/jsx-props-no-spreading */
-import styled from '@emotion/styled';
 import {Container} from '@nfq/react-grid';
+
+import {P} from 'UI/components/layout/Text';
 
 import {AppLayout} from 'UI/layouts/AppLayout';
 
 import type {NextPageWithLayout} from 'types/global';
 
 /**
- * The `HomePage` component is a Next.js page component.
- * It is used as a route and can be accessed throught the nextjs router.
+ * The `HomePage` component is the template's example home page; it only shows its name in the example typography.
+ * Replace it with the project's home page and describe here what that page shows and where its data comes from.
  *
  * @returns A ReactNode representing the `HomePage` page.
  */
@@ -35,6 +35,7 @@ const HomePage: NextPageWithLayout = () => (
  */
 HomePage.getLayout = (route, pageProps, PageComponent) => (
     <AppLayout route={route} title="Home">
+        {/* eslint-disable-next-line react/jsx-props-no-spreading -- the layout passes the page's props through unchanged */}
         <PageComponent {...pageProps} />
     </AppLayout>
 );
@@ -54,7 +55,3 @@ HomePage.getLayout = (route, pageProps, PageComponent) => (
 HomePage.getLayoutKey = () => 'AppLayout';
 
 export default HomePage;
-
-const P = styled.p`
-    font-family: ${({theme}) => theme.fonts.Lato};
-`;
