@@ -1,4 +1,5 @@
 module.exports = {
+    AXE_CORE: false,
     COVERAGE: false,
-    TEST: true
+    SCREEN_BADGE: false
 };
